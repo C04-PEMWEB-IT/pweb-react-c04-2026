@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1001,
+    "title": "Frontend Engineering Intern (React & TypeScript)",
+    "company_name": "Nusantara Cloud Tech",
+    "category": "Software Development",
+    "candidate_required_location": "Surabaya (Hybrid)",
+    "salary": "Rp 4.500.000",
+    "tags": ["React", "TypeScript", "CSS", "Git"]
+  },
+  {
+    "id": 1002,
+    "title": "Web Platform Intern",
+    "company_name": "Bintang Commerce",
+    "category": "Software Development",
+    "candidate_required_location": "Remote",
+    "salary": "Rp 6.000.000",
+    "tags": ["React", "JavaScript", "CSS", "Docker"]
+  },
+  {
+    "id": 1003,
+    "title": "Backend API Intern",
+    "company_name": "Garuda FinTech",
+    "category": "Software Development",
+    "candidate_required_location": "Jakarta (Onsite)",
+    "salary": "Rp 5.000.000",
+    "tags": ["Node.js", "TypeScript", "PostgreSQL", "REST API"]
+  },
+  {
+    "id": 1004,
+    "title": "Full Stack Intern",
+    "company_name": "Kopi Koding Indonesia",
+    "category": "Software Development",
+    "candidate_required_location": "Bandung (Hybrid)",
+    "salary": "Rp 3.800.000",
+    "tags": ["React", "TypeScript", "Node.js", "Git"]
+  },
+  {
+    "id": 1005,
+    "title": "Data Analyst Intern",
+    "company_name": "Lautan Data",
+    "category": "Data",
+    "candidate_required_location": "Remote",
+    "salary": "Rp 4.200.000",
+    "tags": ["Python", "SQL", "Excel", "Data Visualization"]
+  },
+  {
+    "id": 1006,
+    "title": "Mobile App Intern (Flutter)",
+    "company_name": "Siber Kreasi",
+    "category": "Mobile Development",
+    "candidate_required_location": "Yogyakarta (Hybrid)",
+    "salary": "Rp 3.500.000",
+    "tags": ["Flutter", "Dart", "Firebase", "Git"]
+  },
+  {
+    "id": 1007,
+    "title": "QA Automation Intern",
+    "company_name": "Cakra Software",
+    "category": "QA & Testing",
+    "candidate_required_location": "Remote",
+    "salary": "Rp 4.000.000",
+    "tags": ["Playwright", "JavaScript", "TypeScript", "CI/CD"]
+  },
+  {
+    "id": 1008,
+    "title": "UI/UX Design Intern",
+    "company_name": "Ruang Pixel",
+    "category": "Design",
+    "candidate_required_location": "Jakarta (Hybrid)",
+    "salary": "Rp 3.200.000",
+    "tags": ["Figma", "UI Design", "Prototyping", "CSS"]
+  },
+  {
+    "id": 1009,
+    "title": "DevOps Platform Intern",
+    "company_name": "Awan Nusantara",
+    "category": "DevOps / Sysadmin",
+    "candidate_required_location": "Remote",
+    "salary": "Rp 5.500.000",
+    "tags": ["Docker", "Kubernetes", "Linux", "CI/CD"]
+  },
+  {
+    "id": 1010,
+    "title": "Machine Learning Intern",
+    "company_name": "Otak Artificial",
+    "category": "Data",
+    "candidate_required_location": "Malang (Onsite)",
+    "salary": "Rp 4.800.000",
+    "tags": ["Python", "PyTorch", "Pandas", "SQL"]
+  },
+  {
+    "id": 1011,
+    "title": "E-Commerce Frontend Intern",
+    "company_name": "Pasar Digital",
+    "category": "Software Development",
+    "candidate_required_location": "Remote",
+    "salary": "Rp 4.600.000",
+    "tags": ["React", "TypeScript", "Tailwind", "REST API"]
+  },
+  {
+    "id": 1012,
+    "title": "Android Native Intern",
+    "company_name": "Aplikasi Rakyat",
+    "category": "Mobile Development",
+    "candidate_required_location": "Semarang (Hybrid)",
+    "salary": "Rp 3.700.000",
+    "tags": ["Kotlin", "Android", "Git", "REST API"]
+  },
+  {
+    "id": 1013,
+    "title": "Security Operations Intern",
+    "company_name": "Perisai Siber",
+    "category": "Security",
+    "candidate_required_location": "Jakarta (Onsite)",
+    "salary": "Rp 4.100.000",
+    "tags": ["Networking", "Linux", "Wireshark", "CI/CD"]
+  },
+  {
+    "id": 1014,
+    "title": "Product Analyst Intern",
+    "company_name": "Langit Produk",
+    "category": "Product Management",
+    "candidate_required_location": "Remote",
+    "salary": "Rp 4.300.000",
+    "tags": ["SQL", "Figma", "Data Visualization", "Product Research"]
+  },
+  {
+    "id": 1015,
+    "title": "Technical Writer Intern",
+    "company_name": "Dokumentasi Idaman",
+    "category": "Writing / Documentation",
+    "candidate_required_location": "Remote",
+    "salary": "Rp 3.000.000",
+    "tags": ["Technical Writing", "Git", "Markdown", "API Documentation"]
+  }
+]

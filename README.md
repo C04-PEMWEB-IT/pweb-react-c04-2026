@@ -1,5 +1,7 @@
 # React + TypeScript + Vite
 
+Dokumentasi progres dan pembagian tugas kelompok ada di [`PEMBAGIAN_TUGAS_PROGRES.md`](./PEMBAGIAN_TUGAS_PROGRES.md).
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
