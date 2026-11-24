@@ -1,111 +1,684 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+  color-scheme: dark;
+  font-family: var(--font-ui);
+  line-height: 1.5;
+  color: #e8ecf4;
+  background: #0d1119;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --bg: #0d1119;
+  --surface: #161c28;
+  --surface-2: #1d2533;
+  --border: #2a3444;
+  --border-soft: #35435a;
+  --text: #e8ecf4;
+  --text-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #6ea8fe;
+  --accent-dark: #3b82f6;
+  --green: #34d399;
+  --yellow: #fbbf24;
+  --red: #f87171;
+
+  /* Alias komponen: satu sumber warna untuk aksen biru. */
+  --cyan: var(--accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+* {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% -10%, rgba(110, 168, 254, 0.12), transparent 40%),
+    var(--bg);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+/* Angka, timer, gaji, dan skor memakai font monospace yang rata. */
+.numeric,
+.timer,
+.salary,
+.stat-value,
+.tab-count,
+.match-badge {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  color: var(--text);
+  background: var(--surface-2);
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--cyan);
+  background: #273348;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  color: var(--text);
+  background: #0f1621;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+/* Panah dropdown sengaja ditarik sedikit dari border. */
+select {
+  appearance: none;
+  padding-right: 2.1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 0.85rem;
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3,
+p {
+  margin-top: 0;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+  margin-bottom: 0.25rem;
+  font-size: 1.15rem;
 }
-p {
+
+h3 {
+  margin-bottom: 0.15rem;
+  font-size: 1rem;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-bottom: 0;
+}
+
+/* Layout */
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(110, 168, 254, 0.16);
+  background: rgba(13, 17, 25, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+.topbar-inner {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-self: start;
+  font-weight: 700;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  color: #0b1220;
+  background: var(--accent);
+}
+
+.tabs {
+  display: flex;
+  justify-self: center;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.45rem 0.75rem;
+}
+
+.tab:hover:not(.active),
+.source-switch button:hover:not(.active) {
+  color: #fff;
+  background: rgba(110, 168, 254, 0.1);
+}
+
+.tab.active {
+  color: #fff;
+  background: var(--accent-dark);
+  box-shadow: inset 0 0 0 1px rgba(110, 168, 254, 0.3);
+}
+
+.tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.4rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.primary {
+  justify-self: end;
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+  color: #fff;
+  font-weight: 600;
+}
+
+.primary:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #93c5fd;
+}
+
+.main {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 3rem;
+}
+
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+/* Skill profile — kartu sorotan, tanpa glow berlebihan */
+.skill-profile {
+  width: min(820px, 100%);
+  margin: 0 auto;
+  text-align: center;
+  border-color: rgba(110, 168, 254, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+}
+
+.skill-profile .skill-tags,
+.skill-profile .inline-form {
+  justify-content: center;
+}
+
+.skill-profile .inline-form input {
+  max-width: 360px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.9rem 0;
+}
+
+.skill-tag {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: #dbeafe;
+  background: rgba(110, 168, 254, 0.16);
+}
+
+.skill-tag:hover {
+  border-color: var(--red);
+  color: #fff;
+  background: rgba(248, 113, 113, 0.16);
+}
+
+.skill-tag span {
+  color: var(--muted);
+}
+
+.inline-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.inline-form input {
+  max-width: 320px;
+}
+
+.form-error {
+  margin: 0.6rem 0 0;
+  color: var(--red);
+  font-size: 0.85rem;
+}
+
+/* Explorer toolbar & filters */
+.toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.sort-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem 0.6rem 0.75rem;
+  color: var(--text);
+  background: #0f1621;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition: none;
+}
+
+.sort-button:hover:not(:disabled),
+.sort-button:active:not(:disabled) {
+  border-color: var(--accent);
+  background: #0f1621;
+  color: var(--text);
+  transform: none;
+  box-shadow: none;
+}
+
+.sort-arrow {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Kartu eksplorasi bisa di-scroll sendiri tanpa menggulir seluruh halaman. */
+.explorer-card {
+  max-height: 70vh;
+  min-height: 420px;
+  overflow-y: auto;
+  padding-right: 1rem;
+  scrollbar-color: rgba(110, 168, 254, 0.45) transparent;
+  scrollbar-width: thin;
+}
+
+.explorer-card::-webkit-scrollbar {
+  width: 8px;
+}
+
+.explorer-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.explorer-card::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(110, 168, 254, 0.35);
+}
+
+.explorer-card::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 168, 254, 0.6);
+}
+
+.source-switch {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.source-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0.35rem 0.7rem;
+}
+
+.source-switch button.active {
+  color: #fff;
+  background: var(--accent-dark);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px 220px;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.state-message {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  min-height: 6rem;
+  justify-content: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.state-message p {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* Job cards */
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.job-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+/* Zona 1 — perusahaan, lokasi, dan badge match */
+.job-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 1rem;
+}
+
+.company-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.company-name {
+  display: block;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 0.92rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.job-card-head .muted {
+  overflow: hidden;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.company-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0b1220;
+  background: var(--accent);
+}
+
+.match-badge {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.match-high {
+  color: var(--green);
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.match-medium {
+  color: var(--yellow);
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.match-low {
+  color: var(--red);
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+/* Zona 2 — judul posisi satu baris */
+.job-title {
+  padding: 0.35rem 1rem 0.85rem;
+}
+
+.job-title h3 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Zona 3 — skill cocok (hijau) dan belum cocok (merah) */
+.job-skills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 3.4rem;
+  padding: 0.35rem 1rem 0.85rem;
+}
+
+.skill-chip {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.skill-chip.matched {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.skill-chip.missing {
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+/* Zona 4 — gaji dan aksi */
+.job-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+}
+
+.salary {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.save-job {
+  margin-top: 0;
+  width: auto;
+  white-space: nowrap;
+  border-color: rgba(110, 168, 254, 0.4);
+  background: transparent;
+  color: #bfdbfe;
+}
+
+.save-job:hover:not(:disabled) {
+  border-color: var(--cyan);
+  color: #fff;
+  background: rgba(110, 168, 254, 0.1);
+}
+
+/* Placeholders untuk anggota lain */
+.placeholder-card {
+  min-height: 12rem;
+}
+
+.placeholder-label {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: var(--yellow);
+  background: rgba(251, 191, 36, 0.12);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(3, 7, 15, 0.72);
+}
+
+.modal {
+  width: min(560px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 1200px) {
+  .job-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .topbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .brand {
+    width: 100%;
+  }
+
+  .tabs {
+    flex: 1;
+    justify-self: auto;
+    overflow-x: auto;
+  }
+
+  .primary {
+    margin-left: auto;
+  }
+
+  .tab {
+    white-space: nowrap;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .inline-form {
+    flex-direction: column;
+  }
+
+  .inline-form input {
+    max-width: none;
+  }
+
+  .job-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .explorer-card {
+    max-height: none;
+    padding-right: 1.25rem;
+  }
 }
