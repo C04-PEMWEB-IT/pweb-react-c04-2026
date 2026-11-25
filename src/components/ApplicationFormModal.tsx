@@ -1,8 +1,4 @@
-// ============================================================
-// [ANGGOTA 3] Fitur 2: Form Tambah Lamaran Manual — TC 4
-// Bagian Anggota 3 lain (Checklist 4B, Prep Timer 5, Undo 6,
-// Dashboard & Comparator 7) menyusul di file masing-masing.
-// ============================================================
+// anggota 3 - fitur 2: form tambah lamaran manual
 import { useRef, useState } from 'react'
 import type {
   Application,
