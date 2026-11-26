@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
 import { ApplicationFormModal } from './components/ApplicationFormModal'
+import { ChecklistPanel } from './components/ChecklistPanel'
 import { DetailModal } from './components/DetailModal'
 import { JobExplorer } from './components/JobExplorer'
 import { PipelinePanel } from './components/PipelinePanel'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { inferWorkMode } from './services/jobService'
-import type { Application, JobListing } from './types'
+import type { Application, ChecklistItem, JobListing } from './types'
 
 type Tab = 'explore' | 'pipeline' | 'compare'
 
@@ -120,6 +121,41 @@ function App() {
     if (selectedId === id) setSelectedId(null)
   }
 
+  // anggota 3 - fitur 4b: nested checklist (update immutable via map/filter/spread)
+  const handleToggleChecklistItem = (appId: string, itemId: string) => {
+    setApplications((current) =>
+      current.map((item) =>
+        item.id === appId
+          ? {
+              ...item,
+              checklist: item.checklist.map((entry) =>
+                entry.id === itemId ? { ...entry, done: !entry.done } : entry,
+              ),
+            }
+          : item,
+      ),
+    )
+  }
+
+  const handleAddChecklistItem = (appId: string, text: string) => {
+    const entry: ChecklistItem = { id: createId(), text, done: false }
+    setApplications((current) =>
+      current.map((item) =>
+        item.id === appId ? { ...item, checklist: [...item.checklist, entry] } : item,
+      ),
+    )
+  }
+
+  const handleRemoveChecklistItem = (appId: string, itemId: string) => {
+    setApplications((current) =>
+      current.map((item) =>
+        item.id === appId
+          ? { ...item, checklist: item.checklist.filter((entry) => entry.id !== itemId) }
+          : item,
+      ),
+    )
+  }
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -200,7 +236,14 @@ function App() {
           ownSkills={kaptenSkills}
           onClose={() => setSelectedId(null)}
           onUpdateApplication={handleUpdateApplication}
-        />
+        >
+          <ChecklistPanel
+            application={selectedApplication}
+            onToggle={(itemId) => handleToggleChecklistItem(selectedApplication.id, itemId)}
+            onAdd={(text) => handleAddChecklistItem(selectedApplication.id, text)}
+            onRemove={(itemId) => handleRemoveChecklistItem(selectedApplication.id, itemId)}
+          />
+        </DetailModal>
       )}
     </div>
   )
