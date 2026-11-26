@@ -6,7 +6,7 @@ Dokumen ini dipakai untuk tiga hal:
 2. Memberi tahu Anggota 2 dan Anggota 3, **bagian mana yang sudah disiapkan** dan bisa langsung dipakai saat lanjut mengerjakan.
 3. Menjadi bahan jika pembagian tugas ingin dibagikan ulang ke grup.
 
-Terakhir diperbarui: **24 November 2026**.
+Terakhir diperbarui: **25 November 2026**.
 
 ---
 
@@ -16,7 +16,7 @@ Terakhir diperbarui: **24 November 2026**.
 - Tidak ada library UI, state management, atau animation tambahan.
 - Cek wajib sudah lolos: `npx tsc --noEmit`, `npm run lint`, `npm run build`.
 - Jalankan dengan `npm run dev` → `http://127.0.0.1:5173`.
-- **Seluruh perubahan masih di working tree, belum di-commit dan belum di-push.**
+- **Pemindahan file Anggota 2 ke `src/` dan pengerjaan Anggota 3 sudah di-commit** di branch `main` (mulai dari commit `3309ab0`).
 
 ---
 
@@ -114,6 +114,8 @@ Yang **belum ada** dan masuk cakupan Anggota 2 (tidak diisi Anggota 1): peta tra
 
 ## 4. Keterkaitan dengan pengerjaan ANGGOTA 3
 
+**Diperbarui 25 November 2026 — progres Anggota 3 sudah mulai masuk repo.**
+
 Yang sudah tersedia dan tidak perlu dibuat ulang:
 
 - `src/components/ApplicationFormModal.tsx` — stub dengan `ApplicationFormModalProps`, sudah dirender dari tombol **+ Catat Lamaran**.
@@ -122,7 +124,21 @@ Yang sudah tersedia dan tidak perlu dibuat ulang:
 - `src/utils/skillMatch.ts` — `getMatchScore()` bisa dipakai untuk statistik dan perhitungan bobot comparator.
 - `src/hooks/useLocalStorage.ts` — pola persistence yang sama dipakai seluruh aplikasi.
 
-Yang **belum ada** dan masuk cakupan Anggota 3 (tidak diisi Anggota 1): form terkontrol lengkap + auto-focus, nested checklist + progress bar, interview prep timer, undo delete dengan toast 5 detik, 5 kartu statistik, dan comparator berbobot.
+### Progres ANGGOTA 3 (25 November 2026, branch `main`)
+
+**Setup sebelum mengerjakan:**
+- Semua file Anggota 2 yang semula di root repo sudah dipindah ke `src/utils/` dan `src/components/` (commit `3309ab0`), termasuk mengganti stub `PipelinePanel.tsx` dan `DetailModal.tsx` dengan versi final. `tsc --noEmit`, lint, dan build lolos setelah pemindahan.
+
+**Fitur yang sudah selesai:**
+
+| Fitur | Commit | Catatan |
+| --- | --- | --- |
+| Fitur 2: Form Tambah Lamaran Manual | `d1bf4c4` | Form terkontrol penuh, input CV + tanggal kondisional untuk APPLIED, validasi kosong + anti-duplikat, auto-focus via callback ref. Bug fokus lompat sudah diperbaiki (`cd9c51c`). |
+| Fitur 4B: Nested Checklist | `b924619` | `ChecklistPanel` (tambah/centang/hapus + progress bar X/Y), update immutable, terpasang di slot `children` milik DetailModal. Perubahan checklist sengaja tidak menyentuh `lastUpdatedAt` agar hitungan ghosting tidak ter-reset. |
+
+**Yang masih belum ada (masuk cakupan Anggota 3):** Interview Prep Timer (Fitur 5), Undo Delete dengan toast 5 detik (Fitur 6), 5 kartu statistik + Offer Comparator berbobot (Fitur 7). Rancangan teknis ketiganya sudah disiapkan dan tinggal dieksekusi.
+
+**Konvensi yang dipakai Anggota 3 di kode:** setiap bagian baru diberi penanda `// anggota 3 - fitur N: <nama>` di atas file/section, termasuk blok CSS di akhir `pipeline.css`.
 
 **Poin yang perlu disepakati saat pembagian ulang:** komentar di `DetailModal.tsx` menyebut timer, tetapi daftar tugas resmi menempatkan **Interview Prep Timer di Anggota 3 (Fitur 5)**. Sebaiknya ditetapkan satu pemilik saja supaya tidak dobel.
 
