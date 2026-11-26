@@ -682,3 +682,52 @@ h3 {
     padding-right: 1.25rem;
   }
 }
+/* anggota 3 - fitur 6: undo delete */
+.undo-toast {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: min(480px, calc(100vw - 3rem));
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: #1e293b;
+  color: var(--text-soft, #e2e8f0);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  animation: undo-toast-in 0.2s ease;
+}
+
+.undo-toast-text {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.undo-toast-btn {
+  flex: 0 0 auto;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--accent-dark);
+  border-radius: 8px;
+  background: var(--accent-dark);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.undo-toast-btn:hover {
+  background: #2563eb;
+}
+
+@keyframes undo-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
