@@ -400,3 +400,37 @@ input[aria-invalid='true'] {
   padding: 0.2rem 0.55rem;
   font-size: 0.72rem;
 }
+
+/* anggota 3 - fitur 5: interview prep timer */
+.prep-question {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.prep-clock {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.prep-clock-done {
+  color: var(--red);
+}
+
+.prep-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.prep-actions .btn-danger {
+  margin-left: 0;
+}
+
+.prep-count {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+}

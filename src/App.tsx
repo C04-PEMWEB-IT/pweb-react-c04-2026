@@ -3,6 +3,7 @@ import { ApplicationFormModal } from './components/ApplicationFormModal'
 import { ChecklistPanel } from './components/ChecklistPanel'
 import { DetailModal } from './components/DetailModal'
 import { JobExplorer } from './components/JobExplorer'
+import { PrepTimerPanel } from './components/PrepTimerPanel'
 import { PipelinePanel } from './components/PipelinePanel'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { inferWorkMode } from './services/jobService'
@@ -243,6 +244,7 @@ function App() {
             onAdd={(text) => handleAddChecklistItem(selectedApplication.id, text)}
             onRemove={(itemId) => handleRemoveChecklistItem(selectedApplication.id, itemId)}
           />
+          <PrepTimerPanel />
         </DetailModal>
       )}
     </div>
