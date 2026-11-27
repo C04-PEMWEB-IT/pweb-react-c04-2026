@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { ApplicationFormModal } from './components/ApplicationFormModal'
 import { ChecklistPanel } from './components/ChecklistPanel'
+import { CompareOffersPanel } from './components/CompareOffersPanel'
 import { DetailModal } from './components/DetailModal'
 import { JobExplorer } from './components/JobExplorer'
 import { PrepTimerPanel } from './components/PrepTimerPanel'
@@ -244,15 +245,7 @@ function App() {
         )}
 
         {activeTab === 'compare' && (
-          <section className="card placeholder-card">
-            <span className="placeholder-label">Komponen Anggota 3</span>
-            <h2>Bandingkan Offer</h2>
-            <p className="muted">
-              {offerCount < 2
-                ? `Minimal 2 lamaran berstatus OFFER untuk membandingkan. Saat ini: ${offerCount}.`
-                : `${offerCount} offer siap dibandingkan. Comparator berbobot akan dibangun di sini.`}
-            </p>
-          </section>
+          <CompareOffersPanel applications={applications} ownSkills={kaptenSkills} />
         )}
       </main>
 
