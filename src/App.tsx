@@ -1,11 +1,15 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { ApplicationFormModal } from './components/ApplicationFormModal'
+import { ChecklistPanel } from './components/ChecklistPanel'
+import { CompareOffersPanel } from './components/CompareOffersPanel'
 import { DetailModal } from './components/DetailModal'
 import { JobExplorer } from './components/JobExplorer'
+import { PrepTimerPanel } from './components/PrepTimerPanel'
+import { UndoToast } from './components/UndoToast'
 import { PipelinePanel } from './components/PipelinePanel'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { inferWorkMode } from './services/jobService'
-import type { Application, JobListing } from './types'
+import type { Application, ChecklistItem, JobListing } from './types'
 
 type Tab = 'explore' | 'pipeline' | 'compare'
 
@@ -42,6 +46,9 @@ function App() {
   const [activeTab, setActiveTab] = useState<Tab>('explore')
   const [isFormOpen, setFormOpen] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  // anggota 3 - fitur 6: undo delete
+  const [deletedApp, setDeletedApp] = useState<Application | null>(null)
+  const undoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const selectedApplication = useMemo(
     () => applications.find((item) => item.id === selectedId) ?? null,
@@ -115,9 +122,71 @@ function App() {
     )
   }
 
+  // anggota 3 - fitur 6: undo delete 5 detik.
+  // Hapus tidak langsung permanen: lamaran utuh disimpan di deletedApp,
+  // timer 5 detik disimpan di useRef (bukan useState — tidak perlu render).
+  // clear timer lama WAJIB sebelum membuat yang baru, supaya saat menghapus 2x
+  // berturut-turut hanya timer terakhir yang dihormati (toast menghitung ulang).
   const handleRequestDelete = (id: string) => {
+    const victim = applications.find((item) => item.id === id)
+    if (!victim) return
+    if (undoTimerRef.current !== null) {
+      clearTimeout(undoTimerRef.current)
+    }
+    setDeletedApp(victim)
     setApplications((current) => current.filter((item) => item.id !== id))
     if (selectedId === id) setSelectedId(null)
+    undoTimerRef.current = setTimeout(() => {
+      setDeletedApp(null)
+      undoTimerRef.current = null
+    }, 5000)
+  }
+
+  // Undo mengembalikan objek utuh (checklist + activity log ikut, karena
+  // objeknya sama yang disimpan — bukan dibuat ulang).
+  const handleUndoDelete = () => {
+    if (!deletedApp) return
+    if (undoTimerRef.current !== null) {
+      clearTimeout(undoTimerRef.current)
+      undoTimerRef.current = null
+    }
+    setApplications((current) => [...current, deletedApp])
+    setDeletedApp(null)
+  }
+
+  // anggota 3 - fitur 4b: nested checklist (update immutable via map/filter/spread)
+  const handleToggleChecklistItem = (appId: string, itemId: string) => {
+    setApplications((current) =>
+      current.map((item) =>
+        item.id === appId
+          ? {
+              ...item,
+              checklist: item.checklist.map((entry) =>
+                entry.id === itemId ? { ...entry, done: !entry.done } : entry,
+              ),
+            }
+          : item,
+      ),
+    )
+  }
+
+  const handleAddChecklistItem = (appId: string, text: string) => {
+    const entry: ChecklistItem = { id: createId(), text, done: false }
+    setApplications((current) =>
+      current.map((item) =>
+        item.id === appId ? { ...item, checklist: [...item.checklist, entry] } : item,
+      ),
+    )
+  }
+
+  const handleRemoveChecklistItem = (appId: string, itemId: string) => {
+    setApplications((current) =>
+      current.map((item) =>
+        item.id === appId
+          ? { ...item, checklist: item.checklist.filter((entry) => entry.id !== itemId) }
+          : item,
+      ),
+    )
   }
 
   return (
@@ -176,18 +245,11 @@ function App() {
         )}
 
         {activeTab === 'compare' && (
-          <section className="card placeholder-card">
-            <span className="placeholder-label">Komponen Anggota 3</span>
-            <h2>Bandingkan Offer</h2>
-            <p className="muted">
-              {offerCount < 2
-                ? `Minimal 2 lamaran berstatus OFFER untuk membandingkan. Saat ini: ${offerCount}.`
-                : `${offerCount} offer siap dibandingkan. Comparator berbobot akan dibangun di sini.`}
-            </p>
-          </section>
+          <CompareOffersPanel applications={applications} ownSkills={kaptenSkills} />
         )}
       </main>
 
+      <UndoToast deleted={deletedApp} onUndo={handleUndoDelete} />
       <ApplicationFormModal
         open={isFormOpen}
         applications={applications}
@@ -200,7 +262,15 @@ function App() {
           ownSkills={kaptenSkills}
           onClose={() => setSelectedId(null)}
           onUpdateApplication={handleUpdateApplication}
-        />
+        >
+          <ChecklistPanel
+            application={selectedApplication}
+            onToggle={(itemId) => handleToggleChecklistItem(selectedApplication.id, itemId)}
+            onAdd={(text) => handleAddChecklistItem(selectedApplication.id, text)}
+            onRemove={(itemId) => handleRemoveChecklistItem(selectedApplication.id, itemId)}
+          />
+          <PrepTimerPanel />
+        </DetailModal>
       )}
     </div>
   )

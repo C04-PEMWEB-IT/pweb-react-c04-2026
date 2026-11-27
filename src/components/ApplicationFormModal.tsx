@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+// anggota 3 - fitur 2: form tambah lamaran manual
+import { useCallback, useRef, useState } from 'react'
 import type {
   Application,
   ApplicationFormModalProps,
@@ -80,11 +81,12 @@ function ApplicationFormFields({
   const cvRef = useRef<HTMLInputElement>(null)
   const dateRef = useRef<HTMLInputElement>(null)
 
-  // Auto-focus input pertama saat modal baru dibuka (callback ref, bukan akses saat render).
-  const autoFocusCompany = (node: HTMLInputElement | null) => {
+  // Auto-focus input pertama saat modal baru dibuka. useCallback agar identitas
+  // fungsi stabil — callback ref baru tiap render membuat React fokus ulang tiap ketikan.
+  const autoFocusCompany = useCallback((node: HTMLInputElement | null) => {
     companyRef.current = node
     node?.focus()
-  }
+  }, [])
 
   const needsAppliedFields = form.initialStatus === 'APPLIED'
 
