@@ -2,31 +2,36 @@
   --font-ui: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  color-scheme: dark;
+  color-scheme: light;
   font-family: var(--font-ui);
   line-height: 1.5;
-  color: #e8ecf4;
-  background: #0d1119;
+  color: #1e2327;
+  background: #ffffff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 
-  --bg: #0d1119;
-  --surface: #161c28;
-  --surface-2: #1d2533;
-  --border: #2a3444;
-  --border-soft: #35435a;
-  --text: #e8ecf4;
-  --text-soft: #cbd5e1;
-  --muted: #94a3b8;
-  --accent: #6ea8fe;
-  --accent-dark: #3b82f6;
-  --green: #34d399;
-  --yellow: #fbbf24;
-  --red: #f87171;
+  /* Palet GitHub home 2026 (light + Copilot accents) */
+  --bg: #ffffff;
+  --surface: #f0f5fb;
+  --surface-2: #eef1f4;
+  --border: #d1d9e0;
+  --border-soft: #d8dee4;
+  --text: #1e2327;
+  --text-soft: #3d444d;
+  --muted: #57606a;
+  --accent: #08872B;
+  --accent-dark: #0a6b23;
+  --gh-blue: #8DD6FF;
+  --gh-green: #23EA57;
+  --gh-pink: #FD9FE2;
+  --gh-purple: #C898FD;
+  --green: #08872B;
+  --yellow: #c98a0a;
+  --red: #d1242f;
 
-  /* Alias komponen: satu sumber warna untuk aksen biru. */
-  --cyan: var(--accent);
+  /* Alias komponen. */
+  --cyan: var(--gh-blue);
 }
 
 * {
@@ -38,8 +43,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 15% -10%, rgba(110, 168, 254, 0.12), transparent 40%),
-    var(--bg);
+    radial-gradient(circle at 12% -5%, rgba(141, 214, 255, 0.3), transparent 45%),
+    radial-gradient(circle at 88% -5%, rgba(253, 159, 226, 0.18), transparent 45%),
+    linear-gradient(180deg, #eef5fd 0%, #f7fafc 55%, #eef5fd 100%);
 }
 
 button,
@@ -101,11 +107,17 @@ select:focus-visible {
 input,
 select {
   width: 100%;
-  border: 1px solid var(--border);
+  border: 1px solid #9fb8d4;
   border-radius: 8px;
   padding: 0.6rem 0.75rem;
-  color: var(--text);
-  background: #0f1621;
+  color: #143a22;
+  background: #ffffff;
+}
+
+input:focus-visible,
+select:focus-visible {
+  border-color: var(--accent);
+  background: #ffffff;
 }
 
 input::placeholder {
@@ -116,7 +128,7 @@ input::placeholder {
 select {
   appearance: none;
   padding-right: 2.1rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2357606a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.85rem center;
   background-size: 0.85rem;
@@ -154,8 +166,8 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid rgba(110, 168, 254, 0.16);
-  background: rgba(13, 17, 25, 0.92);
+  border-bottom: 1px solid var(--border);
+  background: #dcebfd; /* sky: biru pekat lembut */
   backdrop-filter: blur(10px);
 }
 
@@ -184,7 +196,7 @@ h3 {
   height: 2rem;
   border-radius: 8px;
   font-size: 0.75rem;
-  color: #0b1220;
+  color: #ffffff;
   background: var(--accent);
 }
 
@@ -201,20 +213,21 @@ h3 {
 .tab {
   border: 0;
   background: transparent;
-  color: var(--muted);
+  color: #1e2327;
+  font-weight: 700;
   padding: 0.45rem 0.75rem;
 }
 
 .tab:hover:not(.active),
 .source-switch button:hover:not(.active) {
-  color: #fff;
-  background: rgba(110, 168, 254, 0.1);
+  color: #1e2327;
+  background: #eaf4ff;
 }
 
 .tab.active {
-  color: #fff;
+  color: #ffffff;
   background: var(--accent-dark);
-  box-shadow: inset 0 0 0 1px rgba(110, 168, 254, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(8, 135, 43, 0.5);
 }
 
 .tab-count {
@@ -238,8 +251,8 @@ h3 {
 }
 
 .primary:hover:not(:disabled) {
-  background: #2563eb;
-  border-color: #93c5fd;
+  background: #0a6b23;
+  border-color: #23EA57;
 }
 
 .main {
@@ -258,8 +271,8 @@ h3 {
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 1.25rem;
-  background: var(--surface);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(45, 85, 135, 0.1);
 }
 
 /* Skill profile — kartu sorotan, tanpa glow berlebihan */
@@ -291,14 +304,14 @@ h3 {
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
   font-size: 0.85rem;
-  color: #dbeafe;
-  background: rgba(110, 168, 254, 0.16);
+  color: #15539e;
+  background: #eaf4ff;
 }
 
 .skill-tag:hover {
   border-color: var(--red);
-  color: #fff;
-  background: rgba(248, 113, 113, 0.16);
+  color: #c94a38;
+  background: #fdece9;
 }
 
 .skill-tag span {
@@ -339,8 +352,8 @@ h3 {
   border: 2px solid var(--border);
   border-radius: 8px;
   padding: 0.6rem 0.85rem 0.6rem 0.75rem;
-  color: var(--text);
-  background: #0f1621;
+  color: #143a22;
+  background: #ffffff;
   font-size: 0.875rem;
   white-space: nowrap;
   transition: none;
@@ -349,8 +362,8 @@ h3 {
 .sort-button:hover:not(:disabled),
 .sort-button:active:not(:disabled) {
   border-color: var(--accent);
-  background: #0f1621;
-  color: var(--text);
+  background: #ffffff;
+  color: #143a22;
   transform: none;
   box-shadow: none;
 }
@@ -584,7 +597,7 @@ h3 {
   white-space: nowrap;
   border-color: rgba(110, 168, 254, 0.4);
   background: transparent;
-  color: #bfdbfe;
+  color: #1b2430;
 }
 
 .save-job:hover:not(:disabled) {
@@ -688,6 +701,7 @@ h3 {
   right: 1.5rem;
   bottom: 1.5rem;
   z-index: 60;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -695,9 +709,9 @@ h3 {
   padding: 0.85rem 1.1rem;
   border: 1px solid var(--border-soft);
   border-radius: 10px;
-  background: #1e293b;
-  color: var(--text-soft, #e2e8f0);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  background: #ffffff;
+  color: var(--text);
+  box-shadow: 0 10px 40px rgba(31, 35, 40, 0.2);
   animation: undo-toast-in 0.2s ease;
 }
 
@@ -718,7 +732,7 @@ h3 {
 }
 
 .undo-toast-btn:hover {
-  background: #2563eb;
+  background: #0a6b23;
 }
 
 @keyframes undo-toast-in {
@@ -729,5 +743,497 @@ h3 {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* anggota 3 - fitur 2: pesan error form */
+.error-text {
+  margin: -0.4rem 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--red, #f87171);
+}
+
+/* anggota 3 - fitur 7: dashboard statistik + comparator */
+.compare-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1.1rem;
+}
+
+.stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #94a3b8);
+}
+
+@media (max-width: 1100px) {
+  .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.compare-card h2 {
+  margin-top: 0;
+}
+
+.compare-pickers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.compare-pickers label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--muted, #94a3b8);
+}
+
+.compare-pickers select {
+  width: 100%;
+}
+
+.compare-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.compare-col {
+  position: relative;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-soft, rgba(148, 163, 184, 0.25));
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.compare-col h3 {
+  margin: 0;
+}
+
+.compare-winner {
+  border-color: var(--green, #34d399);
+  background: rgba(52, 211, 153, 0.08);
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35);
+}
+
+.best-badge {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--green, #34d399);
+  background: rgba(52, 211, 153, 0.12);
+}
+
+.compare-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3rem 0.9rem;
+  margin: 0.75rem 0 0;
+}
+
+.compare-meta dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted, #94a3b8);
+}
+
+.compare-meta dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+  .compare-table { grid-template-columns: 1fr; }
+  .compare-pickers { grid-template-columns: 1fr; }
+}
+
+/* anggota 3 - fitur 6: progress countdown di toast undo */
+.undo-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 0 0 10px 10px;
+  background: var(--accent-dark);
+  transform-origin: left;
+  animation: undo-progress-shrink 5s linear forwards;
+}
+
+@keyframes undo-progress-shrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* anggota 3 - fitur 2: form catat lamaran, spacing antar field */
+.modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+.modal form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #3d444d;
+}
+
+.modal form input,
+.modal form select {
+  color: var(--text-soft);
+}
+
+.modal form button[type='submit'] {
+  margin-top: 0.4rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--accent-dark);
+  border-radius: 8px;
+  background: var(--accent-dark);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal form button[type='submit']:hover {
+  background: #0a6b23;
+}
+
+/* ============================================
+   anggota 3 - UI GITHUB STYLE (deadline 23.30)
+   Kotak rounded ala github.com landing + interaktif berwarna
+   ============================================ */
+
+/* 1. Kartu: border lebih tebal + hover lift ala GitHub */
+.card {
+  border-radius: 12px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 28px rgba(21, 83, 158, 0.16);
+  transform: translateY(-2px);
+}
+
+/* 2. Tombol ala GitHub: pill, border terang, hover glow */
+button {
+  border-radius: 8px;
+  transition: background 0.15s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+button:hover:not(:disabled) {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button.primary,
+button[class='primary'] {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* 3. Badge interaktif: match score, status — hover scale ala repo badges */
+.match-badge,
+.status-badge,
+.stat-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.match-badge:hover,
+.status-badge:hover {
+  transform: scale(1.05);
+}
+
+/* 4. Grid kotak-kotak ala GitHub contribution graph di latar */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(110, 168, 254, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 168, 254, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at 50% 0%, black 0%, transparent 70%);
+}
+
+/* 5. Kotak-kotak interaktif berwarna ala GitHub contribution strip */
+.contrib-strip {
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+  margin: 1rem auto 0;
+  padding: 0.6rem 0.9rem;
+  width: fit-content;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.contrib-strip span {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: #1f2937;
+  transition: transform 0.12s ease, background 0.12s ease;
+  animation: contrib-pop 0.5s ease backwards;
+}
+
+.contrib-strip span:nth-child(1) { background: #0e4429; animation-delay: 0.02s; }
+.contrib-strip span:nth-child(2) { background: #006d32; animation-delay: 0.04s; }
+.contrib-strip span:nth-child(3) { background: #26a641; animation-delay: 0.06s; }
+.contrib-strip span:nth-child(4) { background: #39d353; animation-delay: 0.08s; }
+.contrib-strip span:nth-child(5) { background: #26a641; animation-delay: 0.1s; }
+.contrib-strip span:nth-child(6) { background: #006d32; animation-delay: 0.12s; }
+.contrib-strip span:nth-child(7) { background: #0e4429; animation-delay: 0.14s; }
+.contrib-strip span:nth-child(8) { background: #39d353; animation-delay: 0.16s; }
+.contrib-strip span:nth-child(9) { background: #006d32; animation-delay: 0.18s; }
+.contrib-strip span:nth-child(10) { background: #0e4429; animation-delay: 0.2s; }
+.contrib-strip span:nth-child(11) { background: #1f2937; animation-delay: 0.22s; }
+.contrib-strip span:nth-child(12) { background: #0e4429; animation-delay: 0.24s; }
+.contrib-strip span:nth-child(13) { background: #26a641; animation-delay: 0.26s; }
+.contrib-strip span:nth-child(14) { background: #39d353; animation-delay: 0.28s; }
+.contrib-strip span:nth-child(15) { background: #1f2937; animation-delay: 0.3s; }
+.contrib-strip span:nth-child(16) { background: #006d32; animation-delay: 0.32s; }
+.contrib-strip span:nth-child(17) { background: #26a641; animation-delay: 0.34s; }
+.contrib-strip span:nth-child(18) { background: #39d353; animation-delay: 0.36s; }
+.contrib-strip span:nth-child(19) { background: #0e4429; animation-delay: 0.38s; }
+.contrib-strip span:nth-child(20) { background: #1f2937; animation-delay: 0.4s; }
+
+.contrib-strip span:hover {
+  transform: scale(1.35);
+  background: #39d353;
+}
+
+@keyframes contrib-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 6. Statistik card: kotak berwarna kiri ala GitHub insights */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  padding-left: 1.25rem;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(180deg, #23EA57, #08872B);
+}
+
+.stat-card:nth-child(2)::before { background: linear-gradient(180deg, #8DD6FF, #5FB9FF); }
+.stat-card:nth-child(3)::before { background: linear-gradient(180deg, #DA7210, #b35f0c); }
+.stat-card:nth-child(4)::before { background: linear-gradient(180deg, #FD9FE2, #FF80D2); }
+.stat-card:nth-child(5)::before { background: linear-gradient(180deg, #C898FD, #a678e8); }
+
+/* 7. Topbar ala GitHub navbar: lebih solid + border bawah tegas */
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+.tab:hover {
+  background: rgba(110, 168, 254, 0.1);
+  border-radius: 8px;
+}
+
+
+
+/* 8. Modal: header bar ala GitHub dialog */
+.modal {
+  border-color: var(--border-soft);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(110, 168, 254, 0.06);
+}
+
+/* 9. Progress bar checklist: warna contribution green */
+.checklist-progress-fill {
+  background: linear-gradient(90deg, #0e4429, #26a641, #39d353);
+}
+
+/* 10. Clock timer: glow saat jalan */
+.prep-clock {
+  text-shadow: 0 0 24px rgba(110, 168, 254, 0.35);
+}
+
+.prep-clock-done {
+  text-shadow: 0 0 24px rgba(248, 113, 113, 0.45);
+}
+
+/* anggota 3 - footer aplikasi */
+.app-footer {
+  padding: 1.5rem 0 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* ============================================
+   anggota 3 - pixel grid ala GitHub home 2026
+   (mekanisme identik: :before default abu samar, :after warna fokus,
+   tetangga pop menyusul via transition-delay)
+   ============================================ */
+
+.pixel-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--pixel-cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--pixel-rows), minmax(0, 1fr));
+  pointer-events: none;
+}
+
+.pixel-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* default: kotak pixel terlihat jelas, ada gap antar kotak */
+.pixel-cell::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 2px;
+  background-color: #c3d4e8;
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+/* fokus: warna pop langsung */
+.pixel-cell::after {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  border-radius: 2px;
+  background-color: var(--focus-color, transparent);
+  opacity: 0;
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease;
+  transition-delay: var(--delay-color, 60ms);
+  transform: scale(0.6);
+}
+
+.pixel-cell[data-focused='true']::after {
+  opacity: 0.95;
+  transform: scale(1);
+  transition-delay: 0s;
+}
+
+.pixel-cell[data-focused='true']::before {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.pixel-cell:not([data-focused='true'])::after {
+  transition-delay: 0s !important;
+}
+
+/* trail: kotak yang ditinggalkan kursor, fade lambat 2s → efek ngekor panjang */
+.pixel-cell[data-trail='true']::after {
+  opacity: 0.6;
+  transform: scale(1);
+  transition: opacity 2s ease-out;
+}
+
+/* tetangga fokus: menyala lembut serentak */
+.pixel-cell[data-neighbor='true']::after {
+  opacity: 0.45;
+  transform: scale(0.96);
+}
+
+/* konten app di atas grid */
+.app-shell > header,
+.app-shell > main,
+.app-shell > .app-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Karena app sekarang light mode: angkat kontras topbar putih */
+.topbar {
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+
+/* anggota 3 - ripple klik: gelombang lingkaran menyebar dari titik klik */
+.pixel-cell[data-ripple='true']::after {
+  animation: pixel-ripple 2.2s ease-out forwards;
+  animation-delay: var(--ripple-delay, 0ms);
+}
+
+@keyframes pixel-ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  18% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+  40% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
   }
 }

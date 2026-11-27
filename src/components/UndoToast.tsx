@@ -16,6 +16,8 @@ export function UndoToast({ deleted, onUndo }: UndoToastProps) {
       <button type="button" className="undo-toast-btn" onClick={onUndo}>
         Undo
       </button>
+      {/* Countdown visual 5 detik: bar menyusut linear, sinkron dengan timer di App.tsx */}
+      <div className="undo-progress" aria-hidden="true" />
     </div>
   )
 }

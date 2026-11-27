@@ -9,6 +9,7 @@ import { UndoToast } from './components/UndoToast'
 import { PipelinePanel } from './components/PipelinePanel'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { inferWorkMode } from './services/jobService'
+import { PixelGrid } from './components/PixelGrid'
 import type { Application, ChecklistItem, JobListing } from './types'
 
 type Tab = 'explore' | 'pipeline' | 'compare'
@@ -191,6 +192,7 @@ function App() {
 
   return (
     <div className="app-shell">
+      <PixelGrid />
       <header className="topbar">
         <div className="topbar-inner">
           <div className="brand">

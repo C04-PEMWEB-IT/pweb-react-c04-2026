@@ -93,7 +93,7 @@
 }
 
 .flag-ghost {
-  color: #c4b5fd;
+  color: #7e22ce;
   background: rgba(167, 139, 250, 0.14);
   border-color: rgba(167, 139, 250, 0.45);
 }
@@ -171,12 +171,12 @@
   background: rgba(148, 163, 184, 0.12);
 }
 
-.status-applied { color: #93c5fd; border-color: rgba(96, 165, 250, 0.45); background: rgba(96, 165, 250, 0.12); }
-.status-screening { color: #67e8f9; border-color: rgba(34, 211, 238, 0.4); background: rgba(34, 211, 238, 0.1); }
-.status-interview { color: var(--yellow); border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.12); }
-.status-offer { color: var(--green); border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.12); }
-.status-rejected { color: var(--red); border-color: rgba(248, 113, 113, 0.4); background: rgba(248, 113, 113, 0.12); }
-.status-ghosted { color: #c4b5fd; border-color: rgba(167, 139, 250, 0.45); background: rgba(167, 139, 250, 0.14); }
+.status-applied { color: #15539e; border-color: rgba(21, 83, 158, 0.4); background: #eaf4ff; }
+.status-screening { color: #0e7490; border-color: rgba(14, 116, 144, 0.4); background: #ecfeff; }
+.status-interview { color: #b45309; border-color: rgba(180, 83, 9, 0.4); background: #fff6dc; }
+.status-offer { color: #08872B; border-color: rgba(8, 135, 43, 0.4); background: #e9f9ee; }
+.status-rejected { color: #c94a38; border-color: rgba(201, 74, 56, 0.4); background: #fdece9; }
+.status-ghosted { color: #7e22ce; border-color: rgba(126, 34, 206, 0.4); background: #f6effe; }
 
 /* Modal detail */
 .modal.modal-wide {
