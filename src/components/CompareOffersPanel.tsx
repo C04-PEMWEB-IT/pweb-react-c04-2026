@@ -2,6 +2,7 @@
 // Logika murni (computeDashboardStats, buildOfferSide) ada di utils/compareStats.ts.
 import { useMemo, useState } from 'react'
 import type { Application } from '../types'
+import type { DashboardStats } from '../utils/compareStats'
 import { buildOfferSide, computeDashboardStats } from '../utils/compareStats'
 import { formatRupiah } from '../utils/format'
 

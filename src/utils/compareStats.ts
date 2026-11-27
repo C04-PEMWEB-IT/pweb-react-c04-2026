@@ -54,5 +54,6 @@ export function buildOfferSide(
   const salaryScore = bestSalary === 0 ? 0 : (salary / bestSalary) * 100
   const modeScore = MODE_SCORE[app.workMode]
   const matchPercent = getMatchScore(app.requiredSkills, ownSkills)
+  const total = salaryScore * 0.5 + modeScore * 0.25 + matchPercent * 0.25
   return { app, salaryScore, modeScore, matchPercent, total }
 }
