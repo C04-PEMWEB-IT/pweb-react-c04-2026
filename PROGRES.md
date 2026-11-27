@@ -14,9 +14,9 @@ Terakhir diperbarui: **25 November 2026**.
 
 - Stack: **React 19 + TypeScript + Vite 8 + Oxlint**.
 - Tidak ada library UI, state management, atau animation tambahan.
-- Cek wajib sudah lolos: `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+- Cek wajib sudah lolos: `npx tsc --noEmit`, `npm run lint`, `npm run build`. **Catatan:** pakai `npm run build` untuk verifikasi gabungan — `tsc --noEmit` polos di beberapa mesin mengambil paket global yang salah.
 - Jalankan dengan `npm run dev` → `http://127.0.0.1:5173`.
-- **Pemindahan file Anggota 2 ke `src/` dan pengerjaan Anggota 3 sudah di-commit** di branch `main` (mulai dari commit `3309ab0`).
+- **Pemindahan file Anggota 2 ke `src/` dan pengerjaan Anggota 3 sudah di-commit** di branch `main` (mulai dari commit `3309ab0`). Kerjaan lanjutan berada di branch `anggota-3`.
 
 ---
 
@@ -124,23 +124,29 @@ Yang sudah tersedia dan tidak perlu dibuat ulang:
 - `src/utils/skillMatch.ts` — `getMatchScore()` bisa dipakai untuk statistik dan perhitungan bobot comparator.
 - `src/hooks/useLocalStorage.ts` — pola persistence yang sama dipakai seluruh aplikasi.
 
-### Progres ANGGOTA 3 (25 November 2026, branch `main`)
+### Progres ANGGOTA 3 (25 November 2026, branch `anggota-3`)
 
 **Setup sebelum mengerjakan:**
 - Semua file Anggota 2 yang semula di root repo sudah dipindah ke `src/utils/` dan `src/components/` (commit `3309ab0`), termasuk mengganti stub `PipelinePanel.tsx` dan `DetailModal.tsx` dengan versi final. `tsc --noEmit`, lint, dan build lolos setelah pemindahan.
+- Pengembangan selanjutnya pindah ke branch `anggota-3` (main tidak disentuh sampai saat merge/PR).
 
-**Fitur yang sudah selesai:**
+**Fitur yang sudah selesai (SEMUA fitur Anggota 3 selesai):**
 
 | Fitur | Commit | Catatan |
 | --- | --- | --- |
 | Fitur 2: Form Tambah Lamaran Manual | `d1bf4c4` | Form terkontrol penuh, input CV + tanggal kondisional untuk APPLIED, validasi kosong + anti-duplikat, auto-focus via callback ref. Bug fokus lompat sudah diperbaiki (`cd9c51c`). |
 | Fitur 4B: Nested Checklist | `b924619` | `ChecklistPanel` (tambah/centang/hapus + progress bar X/Y), update immutable, terpasang di slot `children` milik DetailModal. Perubahan checklist sengaja tidak menyentuh `lastUpdatedAt` agar hitungan ghosting tidak ter-reset. |
+| Fitur 5: Interview Prep Timer | `384c266` | `PrepTimerPanel`: 6 soal latihan, countdown 02:00, Start/Pause/Reset/Soal Berikutnya, cleanup `clearInterval` di `useEffect` (TC 9). |
+| Fitur 6: Undo Delete 5 detik | `b68f828` | `UndoToast` global (tampil di semua tab, CSS di `index.css`), ID `setTimeout` di `useRef`, `clearTimeout` saat hapus 2x berturut, Undo mengembalikan objek utuh (checklist + log ikut). |
+| Fitur 7: Dashboard + Comparator | `4fb560f` + `3e359a7` | `utils/compareStats.ts` (logika murni) + `CompareOffersPanel` (5 kartu derived + comparator berbobot gaji 50% / mode 25% / match 25%, badge Rekomendasi Terbaik, pesan kosong jika offer < 2). |
 
-**Yang masih belum ada (masuk cakupan Anggota 3):** Interview Prep Timer (Fitur 5), Undo Delete dengan toast 5 detik (Fitur 6), 5 kartu statistik + Offer Comparator berbobot (Fitur 7). Rancangan teknis ketiganya sudah disiapkan dan tinggal dieksekusi.
+**Catatan verifikasi:** `npm run build` (yang menjalankan `tsc -b`) adalah cara cek tipe yang benar di repo ini — `tsc --noEmit` polos dengan tsconfig solution-style tidak mengecek apapun. Semua 7 fitur lolos `npm run build`, lint bersih (warning tersisa hanya `Date.now` purity milik Anggota 2 di `PipelinePanel.tsx`), dan uji logika murni 25/25 pass (state machine, ghosting, bentrok, match, dashboard, comparator). Uji interaksi browser (TC 1 offline test, klik-klik TC 9/10) dilakukan manual.
 
-**Konvensi yang dipakai Anggota 3 di kode:** setiap bagian baru diberi penanda `// anggota 3 - fitur N: <nama>` di atas file/section, termasuk blok CSS di akhir `pipeline.css`.
+**Seluruh 7 fitur selesai dikerjakan di branch `anggota-3` — menunggu review/PR ke `main`.**
 
-**Poin yang perlu disepakati saat pembagian ulang:** komentar di `DetailModal.tsx` menyebut timer, tetapi daftar tugas resmi menempatkan **Interview Prep Timer di Anggota 3 (Fitur 5)**. Sebaiknya ditetapkan satu pemilik saja supaya tidak dobel.
+**Konvensi yang dipakai Anggota 3 di kode:** setiap bagian baru diberi penanda `// anggota 3 - fitur N: <nama>` di atas file/section, termasuk blok CSS (blok 4b dan 5 di `pipeline.css`, blok 6 di `index.css`).
+
+**Poin yang perlu disepakati saat pembagian ulang:** komentar di `DetailModal.tsx` menyebut timer, tetapi daftar tugas resmi menempatkan **Interview Prep Timer di Anggota 3 (Fitur 5)** — sudah diputuskan: pemilik tunggalnya Anggota 3.
 
 ---
 
