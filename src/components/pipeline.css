@@ -28,20 +28,45 @@
   accent-color: var(--accent-dark);
 }
 
-/* Banner bentrok */
+/* Banner bentrok — dibuat lebih menonjol dari background agar warning
+   jadwal interview langsung terlihat saat membuka tab Pipeline. */
 .conflict-banner {
-  border: 1px solid rgba(248, 113, 113, 0.45);
-  border-left: 4px solid var(--red);
+  position: relative;
+  border: 1px solid rgba(209, 36, 47, 0.4);
+  border-left: 5px solid var(--red);
   border-radius: 10px;
-  padding: 0.85rem 1rem;
-  color: #fecaca;
-  background: rgba(248, 113, 113, 0.1);
+  padding: 1rem 1.1rem;
+  color: #7f1d1d;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe9e9 100%);
+  box-shadow:
+    0 10px 24px rgba(209, 36, 47, 0.16),
+    0 2px 4px rgba(209, 36, 47, 0.12);
+}
+
+.conflict-banner strong {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--red);
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+}
+
+.conflict-banner strong::before {
+  content: '⚠';
+  font-size: 1.15em;
+  line-height: 1;
 }
 
 .conflict-banner ul {
-  margin: 0.4rem 0 0;
+  margin: 0.5rem 0 0;
   padding-left: 1.1rem;
   font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.conflict-banner li + li {
+  margin-top: 0.3rem;
 }
 
 /* Kartu lamaran */
@@ -381,6 +406,16 @@ input[aria-invalid='true'] {
   border-radius: 8px;
 }
 
+/* Checkbox jangan ikut aturan global `input { width: 100%; }`, kalau tidak
+   kotaknya melebar dan teks item terjepit sampai tidak terbaca. */
+.checklist-item input[type='checkbox'] {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent-dark);
+}
+
 .checklist-item.done .checklist-text {
   text-decoration: line-through;
   color: var(--muted);
@@ -389,9 +424,7 @@ input[aria-invalid='true'] {
 .checklist-text {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   font-size: 0.875rem;
 }
 

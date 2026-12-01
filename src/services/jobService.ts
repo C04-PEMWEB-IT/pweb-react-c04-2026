@@ -39,13 +39,29 @@ function normalizeJob(value: unknown): JobListing | null {
   }
 }
 
+/**
+ * Remotive membalas `{ "jobs": [...] }`, sedangkan dataset lokal berupa array
+ * polos. Keduanya diterima supaya satu jalur normalisasi dipakai untuk dua sumber.
+ */
+function extractJobArray(payload: unknown): unknown[] | null {
+  if (Array.isArray(payload)) return payload
+  if (typeof payload === 'object' && payload !== null) {
+    const jobs = (payload as Record<string, unknown>).jobs
+    if (Array.isArray(jobs)) return jobs
+  }
+  return null
+}
+
 async function readJobs(response: Response, source: JobSource): Promise<JobListing[]> {
   if (!response.ok) {
     throw new JobFetchError(`Gagal memuat lowongan (HTTP ${response.status})`, source)
   }
   const payload: unknown = await response.json()
-  if (!Array.isArray(payload)) return []
-  return payload.map(normalizeJob).filter((job): job is JobListing => job !== null)
+  const items = extractJobArray(payload)
+  if (items === null) {
+    throw new JobFetchError('Format respons lowongan tidak dikenali', source)
+  }
+  return items.map(normalizeJob).filter((job): job is JobListing => job !== null)
 }
 
 /** Dataset lokal dibundle agar tetap tersedia saat DevTools dalam mode offline. */
